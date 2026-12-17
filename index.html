@@ -1,122 +1,164 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JoshLens – Book Your Photography</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JoshLens · Wedding, portrait and event photography</title>
+  <meta name="description" content="JoshLens photographs weddings, portraits and events. Pick a session and book a date.">
+  <meta property="og:title" content="JoshLens · Wedding, portrait and event photography">
+  <meta property="og:description" content="Pick a session and book a date.">
+  <meta property="og:image" content="img/bride.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" as="image" href="img/bride.webp" fetchpriority="high">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
-<body class="bg-white text-gray-800 font-sans">
+<body>
 
-  <!-- Header -->
-  <header class="bg-white border-b shadow-sm">
-    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-      <div class="flex items-center gap-3">
-        <img src="joshlens.png" alt="Snapshot Logo" class="h-10 w-auto" />
-        <h1 class="text-2xl font-bold text-purple-700">JoshLens</h1>
-      </div>
-    </div>
-  </header>
+<header class="bar">
+  <a href="#top" class="wordmark">JoshLens</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#sessions">Sessions</a>
+    <a href="#book" class="bar-action">Book a session</a>
+  </nav>
+</header>
 
-  <!-- Hero -->
-  <section class="bg-gradient-to-r from-purple-100 via-white to-pink-50 py-20 px-6 text-center">
-    <div class="max-w-3xl mx-auto">
-      <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Capture Timeless Moments</h2>
-      <p class="text-lg md:text-xl text-gray-600">Professional photography services for weddings, portraits, events, and more.</p>
+<main id="top">
+
+  <section class="hero">
+    <img class="hero-img" src="img/bride.webp" srcset="img/bride-sm.webp 900w, img/bride.webp 2000w" sizes="100vw" width="2000" height="1335" alt="A bride in a beaded coral crown and white fur stole, lit by late sun against a clay wall">
+    <div class="hero-copy">
+      <h1 class="rise">Photographs worth framing.</h1>
+      <p class="rise">Weddings, portraits and events, photographed by Josh and delivered as a gallery you will actually go back to.</p>
+      <a href="#sessions" class="button rise">Choose a session</a>
     </div>
   </section>
 
-  <!-- Booking Form -->
-  <section class="py-16 px-6 bg-white">
-    <div class="max-w-xl mx-auto p-8 border border-gray-200 rounded shadow-sm">
-      <h2 class="text-2xl font-semibold mb-6 text-center text-purple-700">Book a Session</h2>
-      <form id="bookingForm" class="space-y-5">
-        <input type="text" name="name" placeholder="Your Full Name" required class="w-full p-3 border rounded focus:outline-none focus:ring-2 focus:ring-purple-400" />
-        <input type="email" name="email" placeholder="Your Email Address" required class="w-full p-3 border rounded focus:outline-none focus:ring-2 focus:ring-purple-400" />
-        <input type="date" name="date" required class="w-full p-3 border rounded focus:outline-none focus:ring-2 focus:ring-purple-400" />
-        <select name="package" required class="w-full p-3 border rounded focus:outline-none focus:ring-2 focus:ring-purple-400">
-          <option value="">Select Package</option>
-          <option value="Portrait Session">Portrait Session</option>
-          <option value="Wedding Coverage">Wedding Coverage</option>
-          <option value="Event Photography">Event Photography</option>
+  <section id="work" class="work" aria-labelledby="work-title">
+    <h2 id="work-title" class="rise">Recent frames</h2>
+    <div class="frames">
+      <figure class="frame frame-tall rise">
+        <img src="img/wedding-table-sm.webp" srcset="img/wedding-table-sm.webp 900w, img/wedding-table.webp 2000w" sizes="(min-width: 900px) 40vw, 100vw" width="900" height="1260" loading="lazy" alt="Two white wedding cakes on a lace-covered table with white lilies and pink roses">
+        <figcaption>Wedding details</figcaption>
+      </figure>
+      <figure class="frame frame-wide rise">
+        <img src="img/studio-jump-sm.webp" srcset="img/studio-jump-sm.webp 900w, img/studio-jump.webp 2000w" sizes="(min-width: 900px) 56vw, 100vw" width="900" height="600" loading="lazy" alt="A man in a green shirt and red trousers mid-jump against a marigold studio wall">
+        <figcaption>Studio portrait</figcaption>
+      </figure>
+      <figure class="frame frame-mid rise">
+        <img src="img/graduation-sm.webp" srcset="img/graduation-sm.webp 900w, img/graduation.webp 2000w" sizes="(min-width: 900px) 28vw, 100vw" width="900" height="1350" loading="lazy" alt="A graduate in a navy gown jumping with both hands making peace signs">
+        <figcaption>Graduation</figcaption>
+      </figure>
+      <figure class="frame frame-mid rise">
+        <img src="img/portrait-sm.webp" srcset="img/portrait-sm.webp 900w, img/portrait.webp 1400w" sizes="(min-width: 900px) 28vw, 100vw" width="900" height="1125" loading="lazy" alt="Close portrait of a young woman with a nose ring and gold chain against a dusty pink wall">
+        <figcaption>Headshot</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="sessions" class="sessions" aria-labelledby="sessions-title">
+    <div class="sessions-copy">
+      <h2 id="sessions-title" class="rise">Pick your session</h2>
+      <div class="picker rise" role="radiogroup" aria-label="Session type">
+        <button type="button" role="radio" aria-checked="true" data-session="wedding">Wedding</button>
+        <button type="button" role="radio" aria-checked="false" data-session="portrait">Portrait</button>
+        <button type="button" role="radio" aria-checked="false" data-session="event">Event</button>
+      </div>
+
+      <div class="session" data-panel="wedding">
+        <p class="session-lead">Ceremony to last dance, without asking anyone to pose for an hour.</p>
+        <ul>
+          <li>Coverage from getting ready to the reception</li>
+          <li>Family and couple portraits planned in advance</li>
+          <li>Online gallery of edited photographs</li>
+        </ul>
+      </div>
+      <div class="session" data-panel="portrait" hidden>
+        <p class="session-lead">Studio or outdoors, for headshots, birthdays, graduations and anyone who hates having their photo taken.</p>
+        <ul>
+          <li>Studio colour backdrop or a location you choose</li>
+          <li>Outfit changes welcome</li>
+          <li>Your favourite frames edited and delivered online</li>
+        </ul>
+      </div>
+      <div class="session" data-panel="event" hidden>
+        <p class="session-lead">Launches, parties and ceremonies, covered quietly so guests forget the camera.</p>
+        <ul>
+          <li>Candid coverage plus the key group shots</li>
+          <li>Same-week preview selection for social posts</li>
+          <li>Full gallery delivered online</li>
+        </ul>
+      </div>
+
+      <a href="#book" class="button" id="session-cta">Book a wedding</a>
+    </div>
+    <figure class="session-photo">
+      <img id="session-img" src="img/wedding-table-sm.webp" width="900" height="1260" loading="lazy" alt="Two white wedding cakes on a lace-covered table with white lilies and pink roses">
+    </figure>
+  </section>
+
+  <section class="voices" aria-label="What clients say">
+    <blockquote class="rise">
+      <p>JoshLens brought our wedding to life in pictures.</p>
+      <footer>Sarah and Daniel</footer>
+    </blockquote>
+    <blockquote class="rise">
+      <p>Incredible portraits that exceeded my expectations.</p>
+      <footer>Michael O.</footer>
+    </blockquote>
+  </section>
+
+  <section id="book" class="book" aria-labelledby="book-title">
+    <div class="book-intro">
+      <h2 id="book-title" class="rise">Hold a date</h2>
+      <p class="rise">Tell Josh the date and the occasion. You'll get a reply with availability and a quote, usually within a day.</p>
+    </div>
+
+    <form id="booking" class="form" action="https://formspree.io/f/xblykbrv" method="POST" novalidate>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="trap" aria-hidden="true">
+      <input type="hidden" name="_subject" value="JoshLens booking request">
+      <div class="field">
+        <label for="f-name">Your name</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100">
+        <p class="error" id="e-name" hidden>Please add your name.</p>
+      </div>
+      <div class="field">
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="150">
+        <p class="error" id="e-email" hidden>Please add an email address Josh can reply to.</p>
+      </div>
+      <div class="field">
+        <label for="f-date">Date</label>
+        <input id="f-date" name="date" type="date" required>
+        <p class="error" id="e-date" hidden>Please choose a date from today onward.</p>
+      </div>
+      <div class="field">
+        <label for="f-session">Session</label>
+        <select id="f-session" name="session" required>
+          <option value="Wedding">Wedding</option>
+          <option value="Portrait">Portrait</option>
+          <option value="Event">Event</option>
         </select>
-        <button type="submit" class="w-full bg-purple-600 text-white font-semibold py-3 rounded hover:bg-purple-700 transition">Submit Booking</button>
-      </form>
-      <p id="statusMessage" class="text-green-600 mt-4 hidden text-center">Booking submitted successfully!</p>
-    </div>
+      </div>
+      <div class="field field-full">
+        <label for="f-notes">Anything Josh should know <span class="optional">(optional)</span></label>
+        <textarea id="f-notes" name="notes" rows="4" maxlength="2000"></textarea>
+      </div>
+      <button type="submit" class="button button-dark">Send request</button>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+    </form>
   </section>
 
-  <!-- Gallery -->
-  <section class="py-16 px-6 bg-gray-50">
-    <div class="max-w-6xl mx-auto text-center mb-10">
-      <h2 class="text-3xl font-bold text-gray-800 mb-2">Gallery</h2>
-      <p class="text-gray-600">Explore some of our favorite captured moments.</p>
-    </div>
-    <div class="grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 max-w-6xl mx-auto">
-      <img src="1.webp" class="rounded-lg shadow hover:scale-105 transition-transform" />
-      <img src="2.webp" class="rounded-lg shadow hover:scale-105 transition-transform" />
-      <img src="3.webp" class="rounded-lg shadow hover:scale-105 transition-transform" />
-      <img src="4.webp" class="rounded-lg shadow hover:scale-105 transition-transform" />
-      <img src="5.webp" class="rounded-lg shadow hover:scale-105 transition-transform" />
-      <img src="6.webp" class="rounded-lg shadow hover:scale-105 transition-transform" />
-    </div>
-  </section>
+</main>
 
-  <!-- Testimonials -->
-  <section class="py-16 px-6 bg-white">
-    <div class="max-w-4xl mx-auto text-center mb-10">
-      <h2 class="text-3xl font-bold text-gray-800 mb-2">What Clients Say</h2>
-      <p class="text-gray-600">Real stories from real people.</p>
-    </div>
-    <div class="grid gap-6 md:grid-cols-2 max-w-4xl mx-auto">
-      <div class="bg-purple-50 p-6 rounded shadow">
-        <p class="text-gray-800 mb-4">“JoshLens brought our wedding to life in pictures. Absolutely magical!”</p>
-        <p class="font-semibold text-purple-700">– Sarah & Daniel</p>
-      </div>
-      <div class="bg-purple-50 p-6 rounded shadow">
-        <p class="text-gray-800 mb-4">“Incredible portraits that exceeded my expectations. Super professional.”</p>
-        <p class="font-semibold text-purple-700">– Michael O.</p>
-      </div>
-      <div class="bg-purple-50 p-6 rounded shadow">
-        <p class="text-gray-800 mb-4">“Effortless experience and amazing results. Highly recommend!”</p>
-        <p class="font-semibold text-purple-700">– Linda A.</p>
-      </div>
-      <div class="bg-purple-50 p-6 rounded shadow">
-        <p class="text-gray-800 mb-4">“I’ve never looked this good. Thank you for the beautiful photos!”</p>
-        <p class="font-semibold text-purple-700">– Tony B.</p>
-      </div>
-    </div>
-  </section>
+<footer class="end">
+  <a href="#top" class="end-mark">JoshLens</a>
+  <p>Wedding, portrait and event photography. © <span id="year">2026</span></p>
+</footer>
 
-  <!-- Footer -->
-  <footer class="bg-gray-100 text-center text-sm text-gray-600 py-6">
-    &copy; 2025 JoshLens Photography. All rights reserved.
-  </footer>
-
-  <!-- JavaScript -->
-  <script>
-    document.getElementById('bookingForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const form = e.target;
-      const formData = {
-        name: form.name.value,
-        email: form.email.value,
-        date: form.date.value,
-        package: form.package.value
-      };
-      const res = await fetch('http://localhost:5000/api/bookings', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
-      });
-      if (res.ok) {
-        document.getElementById('statusMessage').classList.remove('hidden');
-        form.reset();
-      } else {
-        alert("Something went wrong while submitting your booking.");
-      }
-    });
-  </script>
-
+<script src="app.js" defer></script>
 </body>
 </html>

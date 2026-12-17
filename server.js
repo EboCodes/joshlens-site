@@ -3,23 +3,34 @@ const cors = require('cors');
 const session = require('express-session');
 const path = require('path');
 require('dotenv').config();
-console.log("🔐 Loaded password:", process.env.ADMIN_PASSWORD); // this should now show the value
+
+if (!process.env.SESSION_SECRET || !process.env.ADMIN_PASSWORD) {
+  console.error('Set SESSION_SECRET and ADMIN_PASSWORD in .env before starting.');
+  process.exit(1);
+}
 
 const app = express();
 
 // ✅ Middleware
 app.use(cors({
-  origin: 'http://localhost:5000',
+  origin: (process.env.ALLOWED_ORIGINS || 'http://localhost:5000').split(','),
   credentials: true
 }));
+app.set('trust proxy', 1);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // ✅ Sessions
 app.use(session({
-  secret: process.env.SESSION_SECRET || 'snapshotSecret',
+  secret: process.env.SESSION_SECRET,
   resave: false,
-  saveUninitialized: false
+  saveUninitialized: false,
+  cookie: {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+    maxAge: 8 * 60 * 60 * 1000
+  }
 }));
 
 
@@ -29,10 +40,6 @@ const authRoutes = require('./auth');
 
 app.use('/api/bookings', bookingRoutes);
 app.use('/api/auth', authRoutes);
-
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-
 
 // ✅ Root test route
 app.get('/', (req, res) => {

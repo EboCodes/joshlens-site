@@ -1,80 +1,63 @@
 const fs = require('fs');
 const path = require('path');
-const { v4: uuidv4 } = require('uuid');
+const crypto = require('crypto');
 
-const bookingsFile = path.join(__dirname, '..', 'data', 'bookings.json');
+const bookingsFile = path.join(__dirname, 'data', 'bookings.json');
 
-// CREATE booking
+function readAll() {
+  if (!fs.existsSync(bookingsFile)) return [];
+  return JSON.parse(fs.readFileSync(bookingsFile, 'utf-8') || '[]');
+}
+
+function writeAll(bookings) {
+  fs.mkdirSync(path.dirname(bookingsFile), { recursive: true });
+  fs.writeFileSync(bookingsFile, JSON.stringify(bookings, null, 2));
+}
+
+const SESSIONS = ['Wedding', 'Portrait', 'Event'];
+const clean = (v, max) => String(v || '').trim().slice(0, max);
+
 exports.createBooking = (req, res) => {
-  const { name, email, date, package } = req.body;
+  const name = clean(req.body.name, 100);
+  const email = clean(req.body.email, 150);
+  const date = clean(req.body.date, 10);
+  const session = clean(req.body.session || req.body.package, 40);
+  const notes = clean(req.body.notes, 2000);
 
-  if (!name || !email || !date || !package) {
-    return res.status(400).json({ error: 'All fields are required.' });
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !SESSIONS.includes(session)) {
+    return res.status(400).json({ error: 'Please send a name, a valid email, a date and a session type.' });
   }
 
-  const newBooking = {
-    id: uuidv4(), // ✅ unique ID
-    name,
-    email,
-    date,
-    package
-  };
-
   try {
-    let bookings = [];
-
-    if (fs.existsSync(bookingsFile)) {
-      const data = fs.readFileSync(bookingsFile, 'utf-8');
-      bookings = JSON.parse(data || '[]');
-    }
-
-    bookings.push(newBooking);
-
-    fs.writeFileSync(bookingsFile, JSON.stringify(bookings, null, 2));
-
-    res.status(201).json({ message: 'Booking submitted successfully!', booking: newBooking });
+    const bookings = readAll();
+    const booking = { id: crypto.randomUUID(), name, email, date, session, notes, createdAt: new Date().toISOString() };
+    bookings.push(booking);
+    writeAll(bookings);
+    res.status(201).json({ message: 'Booking received.', id: booking.id });
   } catch (err) {
+    console.error('Failed to save booking:', err.message);
     res.status(500).json({ error: 'Failed to save booking.' });
   }
 };
 
-// GET all bookings
 exports.getBookings = (req, res) => {
   try {
-    const data = fs.readFileSync(bookingsFile, 'utf-8');
-    const bookings = JSON.parse(data || '[]');
-    res.json(bookings);
+    res.json(readAll());
   } catch (err) {
+    console.error('Failed to load bookings:', err.message);
     res.status(500).json({ error: 'Failed to load bookings.' });
   }
 };
 
-// DELETE booking by ID
 exports.deleteBooking = (req, res) => {
-  const bookingId = req.params.id;
-  console.log("🗑️ Deleting ID:", bookingId);
-
   try {
-    const data = fs.readFileSync(bookingsFile, 'utf-8');
-    let bookings = JSON.parse(data || '[]');
-
-    const exists = bookings.find(b => b.id === bookingId);
-    if (!exists) {
-      console.log("❌ Booking ID not found:", bookingId);
-      return res.status(404).json({ error: 'Booking not found.' });
-    }
-
-    const filtered = bookings.filter(b => b.id !== bookingId);
-    fs.writeFileSync(bookingsFile, JSON.stringify(filtered, null, 2));
-
-    console.log("✅ Booking deleted successfully.");
-    res.json({ success: true, message: 'Booking deleted.' });
+    const bookings = readAll();
+    const next = bookings.filter((b) => b.id !== req.params.id);
+    if (next.length === bookings.length) return res.status(404).json({ error: 'Booking not found.' });
+    writeAll(next);
+    res.json({ success: true });
   } catch (err) {
-    console.error("❌ Error deleting booking:", err.message);
+    console.error('Failed to delete booking:', err.message);
     res.status(500).json({ error: 'Failed to delete booking.' });
   }
 };
-
-if (!exists) {
-  console.log("❌ Booking ID not found. Existing IDs:", bookings.map(b => b.id));
-}
