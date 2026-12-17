@@ -36,7 +36,7 @@ a { color: inherit; }
   padding: 14px var(--gutter);
   background: var(--wall);
 }
-.wordmark { font-weight: 800; font-size: 22px; letter-spacing: -0.03em; text-decoration: none; }
+.wordmark { font-weight: 800; font-size: 22px; letter-spacing: -0.03em; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
 .bar nav { display: flex; align-items: center; gap: clamp(14px, 2.5vw, 32px); }
 .bar nav a { text-decoration: none; font-size: 16px; font-weight: 500; }
 .bar nav a:not(.bar-action):hover { text-decoration: underline; text-underline-offset: 4px; }
